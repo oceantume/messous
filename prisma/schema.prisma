@@ -20,4 +20,26 @@ model Account {
   type      AccountType
   currency  String      @default("CAD")
   createdAt DateTime    @default(now())
+  postings  Posting[]
+}
+
+model Transaction {
+  id          String    @id @default(cuid())
+  date        DateTime
+  description String
+  createdAt   DateTime  @default(now())
+  postings    Posting[]
+}
+
+model Posting {
+  id            String      @id @default(cuid())
+  transactionId String
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  accountId     String
+  account       Account     @relation(fields: [accountId], references: [id])
+  amount        Int
+  currency      String
+
+  @@index([accountId])
+  @@index([transactionId])
 }

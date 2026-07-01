@@ -12,6 +12,28 @@ async function main() {
 			account.currency,
 		);
 	}
+
+	const transactions = await db.transaction.findMany({
+		orderBy: { date: "asc" },
+		include: { postings: { include: { account: true } } },
+	});
+
+	console.log();
+	console.log("Transactions");
+	console.log("-".repeat(50));
+	for (const transaction of transactions) {
+		console.log(
+			`${transaction.date.toISOString().slice(0, 10)} ${transaction.description}`,
+		);
+		for (const posting of transaction.postings) {
+			console.log(
+				"  ",
+				posting.account.path.padEnd(30),
+				String(posting.amount).padStart(10),
+				posting.currency,
+			);
+		}
+	}
 }
 
 main().finally(() => db.$disconnect());
