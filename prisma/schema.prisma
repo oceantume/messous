@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum AccountType {
+  ASSET
+  LIABILITY
+  EQUITY
+  INCOME
+  EXPENSE
+}
+
+model Account {
+  id        String      @id @default(cuid())
+  path      String      @unique // e.g. "Assets:NBC:Checking", "Expenses:Groceries"
+  type      AccountType
+  currency  String      @default("CAD")
+  createdAt DateTime    @default(now())
+}

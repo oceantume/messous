@@ -1,0 +1,29 @@
+{
+	"name": "messous",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"test": "vitest run",
+		"prisma:generate": "prisma generate",
+		"prisma:migrate": "prisma migrate dev",
+		"validate": "npm run prisma:generate && prisma validate && npm run typecheck && npm run lint && npm run test",
+		"scrape:example": "tsx src/scripts/scrape-example.ts",
+		"ledger:print": "tsx src/scripts/print-ledger.ts"
+	},
+	"dependencies": {
+		"@prisma/client": "^6.0.0",
+		"playwright": "^1.49.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.9.4",
+		"@types/node": "^22.0.0",
+		"prisma": "^6.0.0",
+		"tsx": "^4.19.0",
+		"typescript": "^5.7.0",
+		"vitest": "^2.1.0"
+	}
+}
