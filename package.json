@@ -10,7 +10,7 @@
 		"test": "vitest run",
 		"prisma:generate": "prisma generate",
 		"prisma:migrate": "prisma migrate dev",
-		"validate": "npm run prisma:generate && prisma validate && npm run typecheck && npm run lint && npm run test",
+		"validate": "npm run prisma:generate && prisma validate && biome check --write . && npm run typecheck && npm run test",
 		"scrape:example": "tsx src/scripts/scrape-example.ts",
 		"ledger:print": "tsx src/scripts/print-ledger.ts"
 	},
